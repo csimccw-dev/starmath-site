@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星星小鎮・99乘法樂園 — 兒童繪本互動九九乘法 App | BrightCraft Games</title>
+  <meta name="description" content="專為國小兒童設計的歐式水彩繪本九九乘法互動遊戲！5 款原創小遊戲、292 支台灣中文語音念題、多寶貝家庭角色、零廣告純離線，免費試玩 3 天、NT$100 一次買斷永久暢玩。">
+  <link rel="icon" type="image/png" href="./images/app-icon-512x512.png">
+  <style>
+    :root {
+      --bg: #FFF9EE;
+      --card: #FFFFFF;
+      --ink: #3A2C48;
+      --muted: #6C5D7B;
+      --border: #ECDCC2;
+      --accent: #39B97A;
+      --accent-dark: #258B58;
+      --gold: #FFC847;
+      --purple: #6C48C5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 224, 140, 0.36), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(164, 224, 255, 0.34), transparent 36%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(72, 50, 26, 0.16);
+    }
+    .brand strong { display: block; font-size: 1.18rem; }
+    .brand span { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--border);
+    }
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(96, 70, 44, 0.09);
+      margin-bottom: 28px;
+    }
+    .hero-banner {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+    }
+    .hero-body {
+      padding: 26px 26px 30px;
+      text-align: center;
+    }
+    .hero-body h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      color: var(--ink);
+    }
+    .hero-body p {
+      margin: 0 auto 20px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: #FFF6DC;
+      border: 1.5px solid #ECC059;
+      color: #7A4B00;
+    }
+    .badge.green {
+      background: #E8FBF0;
+      border-color: #7BD9A4;
+      color: #166B3D;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #4FD08F, var(--accent));
+      border: 2px solid var(--accent-dark);
+      box-shadow: 0 4px 0 var(--accent-dark);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .section-title {
+      font-size: 1.38rem;
+      margin: 34px 0 14px;
+      color: var(--purple);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(96, 70, 44, 0.06);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .gallery figure {
+      margin: 0;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(96, 70, 44, 0.06);
+    }
+    .gallery img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .gallery figcaption {
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--purple); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <img src="./images/app-icon-512x512.png" alt="星星小鎮・99乘法樂園 App 圖示">
+        <div>
+          <strong>星星小鎮・99乘法樂園</strong>
+          <span>BrightCraft Games</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="頁首導覽">
+        <a href="#games">五大遊戲</a>
+        <a href="#screenshots">實機畫面</a>
+        <a href="./privacy.html">隱私權政策</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img class="hero-banner" src="./images/feature-graphic-1024x500.png" alt="星星小鎮・99乘法樂園主視覺">
+      <div class="hero-body">
+        <h1>讓背九九乘法變成每天最期待的繪本大冒險！</h1>
+        <p>專為國小小朋友與親子家庭打造的歐式水彩繪本乘法遊戲，內建自然台灣中文語音念題、12 段原創療癒背景音樂與多寶貝獨立角色系統。</p>
+        <div class="badges">
+          <span class="badge green">🛡️ 100% 零廣告・零個資蒐集</span>
+          <span class="badge">🗣️ 292 支離線台灣語音念題</span>
+          <span class="badge">👨‍👩‍👧‍👦 最多 6 位寶貝獨立進度</span>
+          <span class="badge">🎁 免費試玩 3 天・NT$100 一次買斷</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.starmathtown.ninebynine" target="_blank" rel="noopener noreferrer">
+            ▶ 前往 Google Play 下載 Android App
+          </a>
+          <a class="btn-outline" href="./privacy.html">📄 兒童隱私權政策</a>
+        </div>
+      </div>
+    </section>
+
+    <h2 id="games" class="section-title">🎮 五大原創繪本互動小遊戲與貼心功能</h2>
+    <section class="features-grid">
+      <article class="card">
+        <h3>🌱 傑克與魔豆大冒險（三幕劇情）</h3>
+        <p>從牧場養牛換魔豆、攀爬雲霄豆莖，到潛入巨人城堡救出金蛋母雞並驚險逃生，全程搭配生動中文故事旁白！</p>
+      </article>
+      <article class="card">
+        <h3>🎣 小熊快樂釣魚趣（100 種海洋生物）</h3>
+        <p>答對題目揮竿收線，收集小丑魚、海龜、大王烏賊到藍鯨共 100 種海洋生物圖鑑，點魚簍還會念出生物名稱。</p>
+      </article>
+      <article class="card">
+        <h3>✈️ 雲端小飛機 & 🎈 熱氣球 & 🐹 打地鼠</h3>
+        <p>環遊世界飛越地標、輕點彩色熱氣球，以及 11 階達人稱號的 9 洞限時打地鼠，天天玩都不膩！</p>
+      </article>
+      <article class="card">
+        <h3>👨‍👩‍👧‍👦 多寶貝角色・一台平板全家共用</h3>
+        <p>附 6 款手繪水彩孩童頭像自由選、免輸入性別；每位寶貝擁有各自獨立的星星、貼紙冊、乘法地圖與續關進度。</p>
+      </article>
+      <article class="card">
+        <h3>⏸️ 隨時暫停・息屏與來電自動靜音存檔</h3>
+        <p>玩到一半去喝水、吃飯、關螢幕或有電話進來，音樂自動靜音並保存進度，下次打開一鍵「接著玩」。</p>
+      </article>
+      <article class="card">
+        <h3>🛡️ 兒童安全・透明買斷無月費</h3>
+        <p>純離線可玩、絕無第三方廣告與追蹤；免費試玩 3 天，喜歡再由家長透過心算家長鎖一次買斷 NT$100 永久使用。</p>
+      </article>
+    </section>
+
+    <h2 id="screenshots" class="section-title">📸 實機遊戲畫面預覽</h2>
+    <section class="gallery">
+      <figure>
+        <img src="./images/screenshot-1-home.png" alt="星星小鎮首頁與練習設定">
+        <figcaption>自訂乘法段數、難度與多寶貝角色切換</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/screenshot-2-jack.png" alt="傑克與魔豆水彩三幕大冒險">
+        <figcaption>傑克與魔豆・歐式水彩繪本三幕劇情</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/screenshot-3-fishing.png" alt="小熊快樂釣魚趣 100 種海洋生物">
+        <figcaption>小熊快樂釣魚趣・100 種海洋生物圖鑑</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/screenshot-4-plane.png" alt="雲端小飛機環遊世界">
+        <figcaption>雲端小飛機・飛越世界地標大冒險</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/screenshot-5-mole.png" alt="草莓花園小地鼠">
+        <figcaption>草莓花園小地鼠・11 階達人稱號挑戰</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/screenshot-6-map.png" alt="99乘法戰力地圖">
+        <figcaption>99 乘法戰力地圖・點格子聽口訣、弱點一目了然</figcaption>
+      </figure>
+    </section>
+
+    <footer>
+      <p>
+        <strong>BrightCraft Games</strong> ・ 《星星小鎮・99乘法樂園》（<code>com.starmathtown.ninebynine</code>）<br>
+        客服信箱：<a href="mailto:brightcraftgames@gmail.com">brightcraftgames@gmail.com</a> ｜
+        <a href="./privacy.html">隱私權政策（Privacy Policy）</a>
+      </p>
+      <p>© 2026 BrightCraft Games. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
